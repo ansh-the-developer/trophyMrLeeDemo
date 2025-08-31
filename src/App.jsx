@@ -244,8 +244,8 @@ export default function App() {
         return <ProductDetailPage product={selectedProduct} />;
       case "cart":
         return <CartPage />;
-      case "orders":
-        return <OrdersPage />;
+      // case "orders":
+      //   return <OrdersPage />;
       default:
         return <HomePage />;
     }
@@ -298,14 +298,14 @@ function Header() {
           >
             Shop
           </a>
-          <a
+          {/* <a
             onClick={() => navigateTo("orders")}
             className="text-gray-600 hover:text-yellow-600 transition duration-300 cursor-pointer font-medium"
           >
             My Orders
-          </a>
+          </a> */}
         </div>
-        <div className="flex items-center space-x-4">
+        {/* <div className="flex items-center space-x-4">
           <a
             onClick={() => navigateTo("cart")}
             className="relative text-gray-600 hover:text-yellow-600 transition duration-300 cursor-pointer"
@@ -349,7 +349,7 @@ function Header() {
               />
             </svg>
           </button>
-        </div>
+        </div> */}
       </nav>
       {isMenuOpen && (
         <div className="lg:hidden bg-white py-4 px-6 space-y-4 shadow-inner">
@@ -407,9 +407,9 @@ function HomePage() {
             >
               Shop Now
             </button>
-            <button className="bg-white text-yellow-600 font-bold py-3 px-8 rounded-full hover:bg-gray-100 transition-all duration-300 border border-yellow-500 shadow-lg transform hover:scale-105">
+            {/* <button className="bg-white text-yellow-600 font-bold py-3 px-8 rounded-full hover:bg-gray-100 transition-all duration-300 border border-yellow-500 shadow-lg transform hover:scale-105">
               Customize Your Trophy
-            </button>
+            </button> */}
           </div>
         </div>
       </section>
@@ -695,7 +695,7 @@ function ProductDetailPage({ product }) {
               onClick={() => addToCart(product)}
               className="flex-1 bg-yellow-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-yellow-600 transition-colors duration-300 shadow-lg transform hover:scale-105"
             >
-              Add to Cart
+              Pay Now
             </button>
             <button
               onClick={() => openBuyNowModal(product)}
@@ -825,51 +825,51 @@ function CartPage() {
   );
 }
 
-function OrdersPage() {
-  return (
-    <div className="container mx-auto px-6 py-12">
-      <h1 className="text-4xl font-bold mb-8">My Orders</h1>
-      <div className="bg-white p-4 md:p-8 rounded-xl shadow-lg">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead className="border-b-2 border-gray-300">
-              <tr>
-                <th className="p-4 text-sm md:text-base">Order ID</th>
-                <th className="p-4 text-sm md:text-base">Product</th>
-                <th className="p-4 text-sm md:text-base">Date</th>
-                <th className="p-4 text-sm md:text-base">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dummyOrders.map((order) => (
-                <tr
-                  key={order.id}
-                  className="border-b border-gray-100 last:border-b-0"
-                >
-                  <td className="p-4 font-mono text-sm">{order.id}</td>
-                  <td className="p-4">{order.product}</td>
-                  <td className="p-4">{order.date}</td>
-                  <td className="p-4">
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${order.status === "Shipped"
-                        ? "bg-blue-100 text-blue-800"
-                        : order.status === "Processing"
-                          ? "bg-yellow-100 text-yellow-800"
-                          : "bg-green-100 text-green-800"
-                        }`}
-                    >
-                      {order.status}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  );
-}
+// function OrdersPage() {
+//   return (
+//     <div className="container mx-auto px-6 py-12">
+//       <h1 className="text-4xl font-bold mb-8">My Orders</h1>
+//       <div className="bg-white p-4 md:p-8 rounded-xl shadow-lg">
+//         <div className="overflow-x-auto">
+//           <table className="w-full text-left">
+//             <thead className="border-b-2 border-gray-300">
+//               <tr>
+//                 <th className="p-4 text-sm md:text-base">Order ID</th>
+//                 <th className="p-4 text-sm md:text-base">Product</th>
+//                 <th className="p-4 text-sm md:text-base">Date</th>
+//                 <th className="p-4 text-sm md:text-base">Status</th>
+//               </tr>
+//             </thead>
+//             <tbody>
+//               {dummyOrders.map((order) => (
+//                 <tr
+//                   key={order.id}
+//                   className="border-b border-gray-100 last:border-b-0"
+//                 >
+//                   <td className="p-4 font-mono text-sm">{order.id}</td>
+//                   <td className="p-4">{order.product}</td>
+//                   <td className="p-4">{order.date}</td>
+//                   <td className="p-4">
+//                     <span
+//                       className={`px-3 py-1 rounded-full text-xs font-semibold ${order.status === "Shipped"
+//                         ? "bg-blue-100 text-blue-800"
+//                         : order.status === "Processing"
+//                           ? "bg-yellow-100 text-yellow-800"
+//                           : "bg-green-100 text-green-800"
+//                         }`}
+//                     >
+//                       {order.status}
+//                     </span>
+//                   </td>
+//                 </tr>
+//               ))}
+//             </tbody>
+//           </table>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// }
 
 function BuyNowModal({ product, onClose, onSubmit, confirmation }) {
   if (!product) return null;
